@@ -53,11 +53,10 @@
       background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
     }
 
-    /* Tab Switcher */
     .tab-bar {
       display: flex;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 12px;
     }
@@ -85,19 +84,17 @@
       color: #fff;
     }
 
-    /* Tab Content Section */
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    /* Result Cards */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 10px;
-      padding: 22px 16px;
-      margin-bottom: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
       transition: all 0.2s ease;
-      min-height: 120px;
+      min-height: 110px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -117,11 +114,11 @@
     }
     .weapon-name {
       font-family: 'Chakra Petch', 'Noto Sans KR', sans-serif;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: #fff;
       margin-bottom: 6px;
-      min-height: 28px;
+      min-height: 26px;
       word-break: keep-all;
     }
     .weapon-caliber {
@@ -129,51 +126,58 @@
       font-weight: 600;
       color: var(--accent-gold);
       background: rgba(0, 0, 0, 0.4);
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 4px;
       display: inline-block;
       font-family: 'Chakra Petch', monospace;
     }
 
-    /* Parts Grid in Tab 2 */
+    /* Parts Result Grid */
     .parts-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       width: 100%;
       text-align: left;
+      margin-bottom: 14px;
     }
     .part-box {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 12px;
+      padding: 10px 12px;
       transition: all 0.2s ease;
     }
     .part-box.rolling {
-      border-color: var(--accent-gold);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+    }
+    .part-box.disabled {
+      opacity: 0.4;
+      background: rgba(0, 0, 0, 0.2);
     }
     .part-slot-name {
       font-size: 10px;
-      color: var(--text-muted);
+      color: var(--accent-blue);
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       font-weight: 700;
+      font-family: 'Chakra Petch', sans-serif;
     }
     .part-val {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: #e2e8f0;
       word-break: keep-all;
-      min-height: 20px;
+      min-height: 18px;
     }
 
-    /* Filter & Selector Box */
+    /* Filter UI */
     .filter-section {
       background: rgba(0, 0, 0, 0.25);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 12px;
+      padding: 10px 12px;
       margin-bottom: 10px;
       text-align: left;
     }
@@ -181,7 +185,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       padding-bottom: 4px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -199,9 +203,8 @@
       cursor: pointer;
       padding: 2px 4px;
     }
-    .filter-actions button:hover {
-      text-decoration: underline;
-    }
+    .filter-actions button:hover { text-decoration: underline; }
+
     .checkbox-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
@@ -224,31 +227,16 @@
     }
     .checkbox-label:hover { color: #fff; }
 
-    /* Dropdown for Tab 2 */
-    .weapon-select {
-      width: 100%;
-      background: #11141a;
-      border: 1px solid var(--border-color);
-      color: #fff;
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      outline: none;
-      margin-top: 6px;
-      font-family: inherit;
-    }
-
-    /* Buttons */
     .btn-spin {
       background: linear-gradient(135deg, var(--accent-orange), #b45309);
       color: #ffffff;
       font-family: 'Chakra Petch', 'Noto Sans KR', sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: 1px;
       border: none;
       border-radius: 8px;
-      padding: 14px 28px;
+      padding: 13px 24px;
       cursor: pointer;
       width: 100%;
       box-shadow: 0 4px 16px rgba(217, 119, 6, 0.4);
@@ -259,7 +247,7 @@
       background: linear-gradient(135deg, #f59e0b, #d97706);
     }
     .btn-spin:disabled { opacity: 0.5; cursor: not-allowed; }
-    .status-text { margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+    .status-text { margin-top: 8px; font-size: 12px; color: var(--text-muted); }
   </style>
 </head>
 <body>
@@ -267,11 +255,11 @@
   <div class="container">
     <!-- Top Tabs -->
     <div class="tab-bar">
-      <button class="tab-btn active" onclick="switchTab('weapon-tab', this)">🔫 무기 랜덤 추천</button>
-      <button class="tab-btn" onclick="switchTab('part-tab', this)">⚙️ 파츠 랜덤 추천</button>
+      <button class="tab-btn active" onclick="switchTab('weapon-tab', this)">🔫 무기만 추천</button>
+      <button class="tab-btn" onclick="switchTab('loadout-tab', this)">⚙️ 풀 로드아웃 (무기+파츠)</button>
     </div>
 
-    <!-- TAB 1: 무기 랜덤 추천 -->
+    <!-- TAB 1: 무기 단독 추천 -->
     <div id="weapon-tab" class="tab-content active">
       <div class="card" id="weapon-card">
         <div class="weapon-category-tag" id="weapon-category">대기 중</div>
@@ -283,37 +271,38 @@
         <div class="filter-header">
           <span class="filter-title">🔫 무기군 필터</span>
           <div class="filter-actions">
-            <button type="button" onclick="setAllFilters('cat', true)">전체선택</button>
-            <button type="button" onclick="setAllFilters('cat', false)">전체해제</button>
+            <button type="button" onclick="setAllFilters('t1-cat', true)">전체선택</button>
+            <button type="button" onclick="setAllFilters('t1-cat', false)">전체해제</button>
           </div>
         </div>
-        <div class="checkbox-grid" id="category-checkboxes"></div>
+        <div class="checkbox-grid" id="t1-cat-checkboxes"></div>
       </div>
 
       <div class="filter-section">
         <div class="filter-header">
           <span class="filter-title">🎯 총알(구경) 필터</span>
           <div class="filter-actions">
-            <button type="button" onclick="setAllFilters('cal', true)">전체선택</button>
-            <button type="button" onclick="setAllFilters('cal', false)">전체해제</button>
+            <button type="button" onclick="setAllFilters('t1-cal', true)">전체선택</button>
+            <button type="button" onclick="setAllFilters('t1-cal', false)">전체해제</button>
           </div>
         </div>
-        <div class="checkbox-grid" id="caliber-checkboxes"></div>
+        <div class="checkbox-grid" id="t1-cal-checkboxes"></div>
       </div>
 
       <button class="btn-spin" id="btn-spin-weapon" onclick="startWeaponRoulette()">무기 뽑기 (ROLL)</button>
       <div class="status-text" id="status-weapon">필터를 선택해주세요</div>
     </div>
 
-    <!-- TAB 2: 파츠 랜덤 추천 -->
-    <div id="part-tab" class="tab-content">
-      <div class="filter-section" style="margin-bottom: 16px;">
-        <span class="filter-title">🎯 파츠를 장착할 총기 선택</span>
-        <select class="weapon-select" id="target-weapon-select" onchange="onTargetWeaponChange()"></select>
+    <!-- TAB 2: 풀 로드아웃 추천 (파츠 부위별 필터 탑재) -->
+    <div id="loadout-tab" class="tab-content">
+      <div class="card" id="loadout-card">
+        <div class="weapon-category-tag" id="loadout-category">대기 중</div>
+        <div class="weapon-name" id="loadout-weapon-name">무기 & 파츠 올인원 추첨</div>
+        <div><span class="weapon-caliber" id="loadout-caliber">필터 선택 후 함께 돌아갑니다</span></div>
       </div>
 
-      <!-- Parts Result Box -->
-      <div class="parts-grid" id="parts-grid">
+      <!-- Parts Display -->
+      <div class="parts-grid">
         <div class="part-box" id="part-box-sight">
           <div class="part-slot-name">🔭 조준경 (Sight)</div>
           <div class="part-val" id="res-sight">-</div>
@@ -336,84 +325,139 @@
         </div>
       </div>
 
-      <button class="btn-spin" id="btn-spin-part" onclick="startPartRoulette()" style="margin-top: 16px;">파츠 무작위 조합 (ROLL)</button>
-      <div class="status-text" id="status-part">총기를 선택하고 파츠를 뽑아보세요</div>
+      <!-- Part Slot Checkboxes -->
+      <div class="filter-section">
+        <div class="filter-header">
+          <span class="filter-title">🛠️ 추첨할 파츠 부위 선택</span>
+          <div class="filter-actions">
+            <button type="button" onclick="setAllFilters('t2-part', true)">전체선택</button>
+            <button type="button" onclick="setAllFilters('t2-part', false)">전체해제</button>
+          </div>
+        </div>
+        <div class="checkbox-grid">
+          <label class="checkbox-label"><input type="checkbox" name="t2-part-filter" value="sight" checked> 조준경</label>
+          <label class="checkbox-label"><input type="checkbox" name="t2-part-filter" value="muzzle" checked> 총구/소음기</label>
+          <label class="checkbox-label"><input type="checkbox" name="t2-part-filter" value="grip" checked> 전방손잡이</label>
+          <label class="checkbox-label"><input type="checkbox" name="t2-part-filter" value="mag" checked> 탄창</label>
+          <label class="checkbox-label"><input type="checkbox" name="t2-part-filter" value="tac" checked> 전술장비/레이저</label>
+        </div>
+      </div>
+
+      <!-- Weapon Category Filter for Tab 2 -->
+      <div class="filter-section">
+        <div class="filter-header">
+          <span class="filter-title">🔫 무기군 필터</span>
+          <div class="filter-actions">
+            <button type="button" onclick="setAllFilters('t2-cat', true)">전체선택</button>
+            <button type="button" onclick="setAllFilters('t2-cat', false)">전체해제</button>
+          </div>
+        </div>
+        <div class="checkbox-grid" id="t2-cat-checkboxes"></div>
+      </div>
+
+      <!-- Caliber Filter for Tab 2 -->
+      <div class="filter-section">
+        <div class="filter-header">
+          <span class="filter-title">🎯 총알(구경) 필터</span>
+          <div class="filter-actions">
+            <button type="button" onclick="setAllFilters('t2-cal', true)">전체선택</button>
+            <button type="button" onclick="setAllFilters('t2-cal', false)">전체해제</button>
+          </div>
+        </div>
+        <div class="checkbox-grid" id="t2-cal-checkboxes"></div>
+      </div>
+
+      <button class="btn-spin" id="btn-spin-loadout" onclick="startFullLoadoutRoulette()">무기 + 파츠 전체 뽑기 (ROLL)</button>
+      <div class="status-text" id="status-loadout">필터를 적용해 나만의 로드아웃을 뽑아보세요</div>
     </div>
   </div>
 
   <script>
-    // 파츠 DB
     const partsDB = {
       sights: [
-        "EOTech EXPS3-0 (홀로그래픽)", "Vortex Razor AMG UH-1", "Holosun HS403B (도트)", 
-        "Aimpoint Micro T-1", "Valday PS-320 1/6x (가변배율)", "Vortex Razor HD Gen.2 1-6x", 
-        "Schmidt & Bender PM II 1-8x", "OKP-7 (도트사이트)", "BelOMO PK-06", 
-        "Trijicon ACOG 4x32", "순정 기계식 조준기 (Iron Sight)"
+        "EOTech EXPS3-0 (홀로)", "Vortex Razor UH-1", "Holosun HS403B (도트)", 
+        "Aimpoint Micro T-1", "Valday PS-320 1/6x", "Vortex Razor HD 1-6x", 
+        "Schmidt & Bender 1-8x", "OKP-7 (도트)", "BelOMO PK-06", 
+        "Trijicon ACOG 4x32", "기계식 조준기 (Iron Sight)", "Leupold HAMR 4x24"
       ],
       muzzles: {
-        "5.56x45mm": ["KAC QDSS NT-4 소음기", "SureFire SOCOM556-RC2 소음기", "SilencerCo Saker 556", "Ferfrans CRD 컴펜세이터", "순정 플래시 하이더"],
-        "5.45x39mm": ["PBS-4 5.45x39 소음기", "TGP-A 5.45x39 소음기", "Hexagon 5.45 소음기", "DTK-1 소염제", "순정 머즐 브레이크"],
-        "7.62x39mm": ["PBS-1 7.62x39 소음기", "Rotor 43 7.62 소음기", "SRVV 7.62 브레이크", "Lantac Dragon 7.62", "순정 소염기"],
-        "7.62x51mm": ["KAC PRS QDC 소음기", "Ultra 5 7.62x51 소음기", "AAC 762-SD 소음기", "Lantac Dragon 7.62x51", "순정 플래시 하이더"],
-        "7.62x54mmR": ["SV-98 전용 소음기", "Bramit 모신 소음기", "Witt Machine 머즐 브레이크", "순정 총구"],
-        "9x19mm": ["SilencerCo Osprey 9 소음기", "Alpha 9 9x19 소음기", "소음기 미장착 (컴펜세이터)"],
+        "5.56x45mm": ["KAC QDSS NT-4 소음기", "SureFire SOCOM556 소음기", "SilencerCo Saker 556", "Ferfrans CRD 컴펜세이터", "순정 소염기"],
+        "5.45x39mm": ["PBS-4 소음기", "TGP-A 소음기", "Hexagon 5.45 소음기", "DTK-1 소염제", "순정 머즐 브레이크"],
+        "7.62x39mm": ["PBS-1 소음기", "Rotor 43 소음기", "SRVV 7.62 브레이크", "Lantac Dragon", "순정 소염기"],
+        "7.62x51mm": ["KAC PRS QDC 소음기", "Ultra 5 소음기", "AAC 762-SD 소음기", "Lantac Dragon", "순정 소염기"],
+        "7.62x54mmR": ["SV-98 전용 소음기", "Bramit 모신 소음기", "Witt Machine 브레이크", "순정 총구"],
+        "9x19mm": ["SilencerCo Osprey 9 소음기", "Alpha 9 소음기", "컴펜세이터 (소음기X)"],
+        "9x21mm": ["SR-2M 전용 소음기", "순정 컴펜세이터"],
+        "9x39mm": ["일체형 소음기 (Integrated)", "Rotor 43 소음기"],
         ".45 ACP": ["SilencerCo Osprey 45 소음기", "소음기 미장착"],
-        "12/70": ["Salvo 12 대형 소음기", "GK-02 산탄총 초크", "순정 배럴"],
+        "4.6x30mm": ["B&T MP7 소음기", "순정 플래시 하이더"],
+        "5.7x28mm": ["5.7 전용 소음기", "순정 소염기"],
+        ".300 Blackout": ["SIG SRD762-Ti 소음기", "소음기 미장착"],
+        "6.8x51mm": ["SLX68-QD 전용 소음기", "Clutch-Lok 소염제"],
+        ".338 LM": ["AI .338 소음기", "전술 머즐 브레이크"],
+        ".366 TKM": ["Rotor 43 .366 소음기", "순정 소염기"],
+        "12/70": ["Salvo 12 대형 소음기", "GK-02 초크", "순정 배럴"],
         "default": ["전용 소음기", "플래시 하이더", "대용량 컴펜세이터", "순정 총구"]
       },
       grips: [
-        "Magpul RVG 전방손잡이", "BCM Gunfighter Mod.3", "Fortis Shift 전방손잡이", 
-        "Zenit RK-1 수직손잡이", "Zenit RK-2 (반동 특화)", "SE-5 익스프레스 (에르고 특화)", "손잡이 미장착"
+        "Magpul RVG 전방손잡이", "BCM Gunfighter Mod.3", "Fortis Shift 손잡이", 
+        "Zenit RK-1 수직손잡이", "Zenit RK-2 (반동특화)", "SE-5 (에르고특화)", 
+        "TangoDown Stubby", "Magpul AFG-2", "손잡이 미장착"
       ],
       tacticals: [
-        "Steiner Dbal PL 전술 조명", "AN/PEQ-15 레이저 지시기", "Zenit Perst-3 레이저", "SureFire X400 라이트", "전술장비 미장착"
+        "Steiner Dbal PL", "AN/PEQ-15 레이저", "Zenit Perst-3", 
+        "SureFire X400 라이트", "Klesch-2IKS 조명", "전술장비 미장착"
       ],
       magazines: {
-        "돌격소총 (AR)": ["STANAG 30발 기본 탄창", "Magpul PMAG 30발", "Magpul PMAG 40발 대용량", "Magpul D-60 60발 드럼탄창", "SureFire 60발 롱탄창"],
-        "지정사수/전투소총 (DMR)": ["20발 롱탄창", "10발 기본 탄창", "50발 X-50 드럼탄창", "20발 PMAG"],
-        "저격총 (Sniper)": ["5발 내부 탄창 / 기본 탄창", "10발 박스 탄창", "5발 클립 로딩"],
+        "돌격소총 (AR)": ["30발 기본 탄창", "PMAG 30발", "PMAG 40발 대용량", "D-60 60발 드럼", "60발 롱탄창"],
+        "지정사수/전투소총 (DMR)": ["20발 롱탄창", "10발 탄창", "X-50 50발 드럼", "20발 PMAG"],
+        "저격총 (Sniper)": ["5발 내부 탄창", "10발 박스 탄창", "5발 클립 로딩"],
         "기관단총 (SMG)": ["30발 기본 탄창", "40발 연장 탄창", "50발 드럼 탄창"],
-        "산탄총 (Shotgun)": ["6발 기본 튜브", "8발 대용량 튜브", "20발 드럼 탄창 (Saiga)", "5발 박스 탄창"],
-        "기관총 (LMG)": ["95발 드럼 탄창", "100발 링크 벨트 박스", "200발 대형 탄통"],
-        "권총 (Pistol)": ["표준 용량 탄창", "확장 롱탄창 (Extended)", "33발 빅스틱 탄창"]
+        "산탄총 (Shotgun)": ["6발 기본 튜브", "8발 대용량 튜브", "20발 드럼 (Saiga)", "5발 박스 탄창"],
+        "기관총 (LMG)": ["95발 드럼", "100발 링크 벨트", "200발 대형 탄통"],
+        "권총 (Pistol)": ["표준 용량 탄창", "확장 롱탄창", "33발 빅스틱 (Glock)"]
       }
     };
 
-    // 무기 데이터
     const weaponPool = [
       { name: "Colt M4A1 5.56x45 돌격소총", shortName: "M4A1", category: "돌격소총 (AR)", caliber: "5.56x45mm" },
       { name: "HK 416A5 5.56x45 돌격소총", shortName: "HK416", category: "돌격소총 (AR)", caliber: "5.56x45mm" },
       { name: "FN SCAR-L 5.56x45 돌격소총", shortName: "SCAR-L", category: "돌격소총 (AR)", caliber: "5.56x45mm" },
       { name: "Steyr AUG A3 5.56x45 돌격소총", shortName: "AUG A3", category: "돌격소총 (AR)", caliber: "5.56x45mm" },
       { name: "Desert Tech MDR 5.56x45 돌격소총", shortName: "MDR 5.56", category: "돌격소총 (AR)", caliber: "5.56x45mm" },
-      { name: "G36 5.56x45 돌격소총", shortName: "G36", category: "돌격소총 (AR)", caliber: "5.56x45mm" },
+      { name: "HK G36 5.56x45 돌격소총", shortName: "G36", category: "돌격소총 (AR)", caliber: "5.56x45mm" },
       { name: "SIG MCX .300 Blackout 돌격소총", shortName: "MCX .300", category: "돌격소총 (AR)", caliber: ".300 Blackout" },
       { name: "SIG MCX SPEAR 6.8x51 돌격소총", shortName: "SPEAR 6.8", category: "돌격소총 (AR)", caliber: "6.8x51mm" },
       { name: "Kalashnikov AK-74M 5.45x39 돌격소총", shortName: "AK-74M", category: "돌격소총 (AR)", caliber: "5.45x39mm" },
       { name: "Kalashnikov AK-74N 5.45x39 돌격소총", shortName: "AK-74N", category: "돌격소총 (AR)", caliber: "5.45x39mm" },
+      { name: "Kalashnikov AKS-74U 5.45x39 단축소총", shortName: "AKS-74U", category: "돌격소총 (AR)", caliber: "5.45x39mm" },
       { name: "Kalashnikov AK-12 5.45x39 돌격소총", shortName: "AK-12", category: "돌격소총 (AR)", caliber: "5.45x39mm" },
       { name: "Kalashnikov AKM 7.62x39 돌격소총", shortName: "AKM", category: "돌격소총 (AR)", caliber: "7.62x39mm" },
       { name: "Kalashnikov AK-103 7.62x39 돌격소총", shortName: "AK-103", category: "돌격소총 (AR)", caliber: "7.62x39mm" },
       { name: "CMMG Mk47 Mutant 7.62x39 돌격소총", shortName: "Mk47", category: "돌격소총 (AR)", caliber: "7.62x39mm" },
       { name: "RD-704 7.62x39 돌격소총", shortName: "RD-704", category: "돌격소총 (AR)", caliber: "7.62x39mm" },
       { name: "AS VAL 9x39 특수소총", shortName: "AS VAL", category: "돌격소총 (AR)", caliber: "9x39mm" },
+      { name: "SAG AK-545 5.45x39 반자동 소총", shortName: "SAG AK", category: "돌격소총 (AR)", caliber: "5.45x39mm" },
       { name: "Kel-Tec RFB 7.62x51 전투소총", shortName: "RFB", category: "지정사수/전투소총 (DMR)", caliber: "7.62x51mm" },
       { name: "Knight's Armament SR-25 7.62x51", shortName: "SR-25", category: "지정사수/전투소총 (DMR)", caliber: "7.62x51mm" },
       { name: "Desert Tech MDR .308 전투소총", shortName: "MDR .308", category: "지정사수/전투소총 (DMR)", caliber: "7.62x51mm" },
       { name: "FN SCAR-H 7.62x51 전투소총", shortName: "SCAR-H", category: "지정사수/전투소총 (DMR)", caliber: "7.62x51mm" },
       { name: "HK G28 7.62x51 지정사수소총", shortName: "G28", category: "지정사수/전투소총 (DMR)", caliber: "7.62x51mm" },
       { name: "RSASS 7.62x51 저격소총", shortName: "RSASS", category: "지정사수/전투소총 (DMR)", caliber: "7.62x51mm" },
+      { name: "SWORD Mk-18 .338 LM 지정사수소총", shortName: "Mk-18", category: "지정사수/전투소총 (DMR)", caliber: ".338 LM" },
       { name: "SVD 7.62x54R 저격소총", shortName: "SVD", category: "지정사수/전투소총 (DMR)", caliber: "7.62x54mmR" },
       { name: "Tokarev AVT-40 7.62x54R 자동소총", shortName: "AVT-40", category: "지정사수/전투소총 (DMR)", caliber: "7.62x54mmR" },
       { name: "Tokarev SVT-40 7.62x54R 소총", shortName: "SVT-40", category: "지정사수/전투소총 (DMR)", caliber: "7.62x54mmR" },
       { name: "VSS Vintorez 9x39 특수저격소총", shortName: "VSS", category: "지정사수/전투소총 (DMR)", caliber: "9x39mm" },
       { name: "SKS 7.62x39 카빈", shortName: "SKS", category: "지정사수/전투소총 (DMR)", caliber: "7.62x39mm" },
+      { name: "VPO-209 .366 TKM 카빈", shortName: "VPO-209", category: "지정사수/전투소총 (DMR)", caliber: ".366 TKM" },
       { name: "Mosin 7.62x54R 보병총", shortName: "Mosin", category: "저격총 (Sniper)", caliber: "7.62x54mmR" },
       { name: "SV-98 7.62x54R 저격소총", shortName: "SV-98", category: "저격총 (Sniper)", caliber: "7.62x54mmR" },
       { name: "Remington Model 700 7.62x51", shortName: "M700", category: "저격총 (Sniper)", caliber: "7.62x51mm" },
       { name: "DVL-10 7.62x51 저격소총", shortName: "DVL-10", category: "저격총 (Sniper)", caliber: "7.62x51mm" },
       { name: "T-5000M 7.62x51 저격소총", shortName: "T-5000", category: "저격총 (Sniper)", caliber: "7.62x51mm" },
       { name: "AXMC .338 LM 저격소총", shortName: "AXMC", category: "저격총 (Sniper)", caliber: ".338 LM" },
+      { name: "VPO-215 .366 TKM 수렵총", shortName: "VPO-215", category: "저격총 (Sniper)", caliber: ".366 TKM" },
       { name: "HK MP7A1 4.6x30 기관단총", shortName: "MP7A1", category: "기관단총 (SMG)", caliber: "4.6x30mm" },
       { name: "FN P90 5.7x28 기관단총", shortName: "P90", category: "기관단총 (SMG)", caliber: "5.7x28mm" },
       { name: "KRISS Vector Gen.2 .45 ACP", shortName: "Vector .45", category: "기관단총 (SMG)", caliber: ".45 ACP" },
@@ -423,23 +467,30 @@
       { name: "PP-19-01 Vityaz 9x19 기관단총", shortName: "Vityaz", category: "기관단총 (SMG)", caliber: "9x19mm" },
       { name: "PP-91 Kedr 9x18PM 기관단총", shortName: "Kedr", category: "기관단총 (SMG)", caliber: "9x18PM" },
       { name: "PPSh-41 7.62x25 기관단총", shortName: "PPSh-41", category: "기관단총 (SMG)", caliber: "7.62x25mm" },
+      { name: "SR-2M Veresk 9x21 기관단총", shortName: "SR-2M", category: "기관단총 (SMG)", caliber: "9x21mm" },
+      { name: "B&T MP9 9x19 기관단총", shortName: "MP9", category: "기관단총 (SMG)", caliber: "9x19mm" },
       { name: "Baikal MP-153 12G 반자동 산탄총", shortName: "MP-153", category: "산탄총 (Shotgun)", caliber: "12/70" },
       { name: "Baikal MP-155 12G 반자동 산탄총", shortName: "MP-155", category: "산탄총 (Shotgun)", caliber: "12/70" },
       { name: "Saiga-12K 12G 반자동 산탄총", shortName: "Saiga-12", category: "산탄총 (Shotgun)", caliber: "12/70" },
       { name: "Mossberg 590A1 12G 펌프액션", shortName: "M590A1", category: "산탄총 (Shotgun)", caliber: "12/70" },
       { name: "Benelli M3 Super 90 12G 산탄총", shortName: "M3 Super 90", category: "산탄총 (Shotgun)", caliber: "12/70" },
+      { name: "KS-23M 23x75mm 특수산탄총", shortName: "KS-23M", category: "산탄총 (Shotgun)", caliber: "23x75mm" },
+      { name: "MP-43-1C 12G 더블배럴 산탄총", shortName: "MP-43", category: "산탄총 (Shotgun)", caliber: "12/70" },
       { name: "RPK-16 5.45x39 경기관총", shortName: "RPK-16", category: "기관총 (LMG)", caliber: "5.45x39mm" },
       { name: "PKM 7.62x54R 중기관총", shortName: "PKM", category: "기관총 (LMG)", caliber: "7.62x54mmR" },
+      { name: "PKP 7.62x54R 중기관총", shortName: "PKP", category: "기관총 (LMG)", caliber: "7.62x54mmR" },
       { name: "Desert Eagle .50 AE 권총", shortName: "Deagle .50", category: "권총 (Pistol)", caliber: ".50 AE" },
       { name: "Glock 17 9x19 권총", shortName: "Glock 17", category: "권총 (Pistol)", caliber: "9x19mm" },
+      { name: "Glock 18C 9x19 연사권총", shortName: "Glock 18C", category: "권총 (Pistol)", caliber: "9x19mm" },
       { name: "FN Five-seveN 5.7x28 권총", shortName: "Five-seveN", category: "권총 (Pistol)", caliber: "5.7x28mm" },
-      { name: "Colt M1911A1 .45 ACP 권총", shortName: "M1911", category: "권총 (Pistol)", caliber: ".45 ACP" }
+      { name: "Beretta M9A3 9x19 권총", shortName: "M9A3", category: "권총 (Pistol)", caliber: "9x19mm" },
+      { name: "Colt M1911A1 .45 ACP 권총", shortName: "M1911", category: "권총 (Pistol)", caliber: ".45 ACP" },
+      { name: "PL-15 9x19 권총", shortName: "PL-15", category: "권총 (Pistol)", caliber: "9x19mm" }
     ];
 
     let isWeaponRolling = false;
-    let isPartRolling = false;
+    let isLoadoutRolling = false;
 
-    // 탭 전환
     function switchTab(tabId, btn) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -447,154 +498,155 @@
       btn.classList.add('active');
     }
 
-    // 초기화
     function init() {
-      // 1. 무기 탭 필터 체크박스 생성
       const categories = [...new Set(weaponPool.map(w => w.category))];
       const calibers = [...new Set(weaponPool.map(w => w.caliber))];
 
-      document.getElementById("category-checkboxes").innerHTML = categories.map(cat => `
-        <label class="checkbox-label">
-          <input type="checkbox" name="cat-filter" value="${cat}" checked onchange="updateCandidateCount()">
-          ${cat}
-        </label>
+      // Tab 1 Filters
+      document.getElementById("t1-cat-checkboxes").innerHTML = categories.map(cat => `
+        <label class="checkbox-label"><input type="checkbox" name="t1-cat" value="${cat}" checked onchange="updateCounts(1)">${cat}</label>
+      `).join('');
+      document.getElementById("t1-cal-checkboxes").innerHTML = calibers.map(cal => `
+        <label class="checkbox-label"><input type="checkbox" name="t1-cal" value="${cal}" checked onchange="updateCounts(1)">${cal}</label>
       `).join('');
 
-      document.getElementById("caliber-checkboxes").innerHTML = calibers.map(cal => `
-        <label class="checkbox-label">
-          <input type="checkbox" name="cal-filter" value="${cal}" checked onchange="updateCandidateCount()">
-          ${cal}
-        </label>
+      // Tab 2 Filters
+      document.getElementById("t2-cat-checkboxes").innerHTML = categories.map(cat => `
+        <label class="checkbox-label"><input type="checkbox" name="t2-cat" value="${cat}" checked onchange="updateCounts(2)">${cat}</label>
+      `).join('');
+      document.getElementById("t2-cal-checkboxes").innerHTML = calibers.map(cal => `
+        <label class="checkbox-label"><input type="checkbox" name="t2-cal" value="${cal}" checked onchange="updateCounts(2)">${cal}</label>
       `).join('');
 
-      // 2. 파츠 탭 총기 선택 드롭다운 생성
-      const selectEl = document.getElementById("target-weapon-select");
-      selectEl.innerHTML = weaponPool.map(w => `
-        <option value="${w.shortName}">[${w.category}] ${w.name}</option>
-      `).join('');
-
-      updateCandidateCount();
+      updateCounts(1);
+      updateCounts(2);
     }
 
-    function setAllFilters(type, checked) {
-      const selector = type === 'cat' ? 'input[name="cat-filter"]' : 'input[name="cal-filter"]';
-      document.querySelectorAll(selector).forEach(cb => cb.checked = checked);
-      updateCandidateCount();
+    function setAllFilters(prefix, checked) {
+      document.querySelectorAll(`input[name="${prefix}"]`).forEach(cb => cb.checked = checked);
+      if (prefix.startsWith('t1')) updateCounts(1);
+      if (prefix.startsWith('t2')) updateCounts(2);
     }
 
-    function getFilteredWeapons() {
-      const selectedCats = Array.from(document.querySelectorAll('input[name="cat-filter"]:checked')).map(cb => cb.value);
-      const selectedCals = Array.from(document.querySelectorAll('input[name="cal-filter"]:checked')).map(cb => cb.value);
+    function getFilteredPool(tabNum) {
+      const catSelector = tabNum === 1 ? 'input[name="t1-cat"]:checked' : 'input[name="t2-cat"]:checked';
+      const calSelector = tabNum === 1 ? 'input[name="t1-cal"]:checked' : 'input[name="t2-cal"]:checked';
+      const selectedCats = Array.from(document.querySelectorAll(catSelector)).map(cb => cb.value);
+      const selectedCals = Array.from(document.querySelectorAll(calSelector)).map(cb => cb.value);
       return weaponPool.filter(w => selectedCats.includes(w.category) && selectedCals.includes(w.caliber));
     }
 
-    function updateCandidateCount() {
-      const filtered = getFilteredWeapons();
-      const statusText = document.getElementById("status-weapon");
-      const btnSpin = document.getElementById("btn-spin-weapon");
-
-      if (filtered.length === 0) {
-        statusText.innerText = "선택된 조건에 해당하는 무기가 없습니다.";
-        btnSpin.disabled = true;
+    function updateCounts(tabNum) {
+      const pool = getFilteredPool(tabNum);
+      if (tabNum === 1) {
+        const text = document.getElementById("status-weapon");
+        const btn = document.getElementById("btn-spin-weapon");
+        text.innerText = pool.length ? `추첨 대상: 총 ${pool.length}종의 무기` : "선택 조건에 맞는 무기가 없습니다.";
+        btn.disabled = pool.length === 0;
       } else {
-        statusText.innerText = `추첨 대상: 총 ${filtered.length}종의 무기`;
-        btnSpin.disabled = false;
+        const text = document.getElementById("status-loadout");
+        const btn = document.getElementById("btn-spin-loadout");
+        text.innerText = pool.length ? `추첨 대상: 총 ${pool.length}종의 무기 (파츠 포함)` : "선택 조건에 맞는 무기가 없습니다.";
+        btn.disabled = pool.length === 0;
       }
-    }
-
-    // TAB 1: 무기 룰렛 실행
-    function startWeaponRoulette() {
-      const filteredPool = getFilteredWeapons();
-      if (isWeaponRolling || filteredPool.length === 0) return;
-
-      isWeaponRolling = true;
-      const card = document.getElementById("weapon-card");
-      const btnSpin = document.getElementById("btn-spin-weapon");
-      const statusText = document.getElementById("status-weapon");
-
-      btnSpin.disabled = true;
-      card.classList.add("rolling");
-      statusText.innerText = "운명의 무기를 추첨하는 중...";
-
-      let rollCount = 0;
-      const totalRolls = 20;
-      let speed = 40;
-
-      function rollStep() {
-        const currentWeapon = filteredPool[Math.floor(Math.random() * filteredPool.length)];
-        document.getElementById("weapon-category").innerText = currentWeapon.category;
-        document.getElementById("weapon-name").innerText = currentWeapon.name;
-        document.getElementById("weapon-caliber").innerText = `탄약: ${currentWeapon.caliber}`;
-
-        rollCount++;
-        if (rollCount < totalRolls) {
-          if (rollCount > totalRolls - 6) speed += 45;
-          setTimeout(rollStep, speed);
-        } else {
-          card.classList.remove("rolling");
-          statusText.innerText = `🎯 [${currentWeapon.shortName}] 당첨!`;
-          btnSpin.disabled = false;
-          isWeaponRolling = false;
-        }
-      }
-
-      rollStep();
-    }
-
-    // TAB 2: 파츠 룰렛 실행
-    function getSelectedTargetWeapon() {
-      const shortName = document.getElementById("target-weapon-select").value;
-      return weaponPool.find(w => w.shortName === shortName) || weaponPool[0];
-    }
-
-    function onTargetWeaponChange() {
-      document.getElementById("status-part").innerText = "새로운 총기가 선택되었습니다. 파츠를 뽑아보세요.";
     }
 
     function getRandomPart(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    function startPartRoulette() {
-      if (isPartRolling) return;
-      isPartRolling = true;
+    // TAB 1
+    function startWeaponRoulette() {
+      const pool = getFilteredPool(1);
+      if (isWeaponRolling || !pool.length) return;
 
-      const targetWeapon = getSelectedTargetWeapon();
-      const btnSpin = document.getElementById("btn-spin-part");
-      const statusText = document.getElementById("status-part");
-      const boxes = document.querySelectorAll(".part-box");
+      isWeaponRolling = true;
+      const card = document.getElementById("weapon-card");
+      const btn = document.getElementById("btn-spin-weapon");
+      btn.disabled = true;
+      card.classList.add("rolling");
 
-      btnSpin.disabled = true;
-      boxes.forEach(b => b.classList.add("rolling"));
-      statusText.innerText = `[${targetWeapon.shortName}] 파츠를 조합하는 중...`;
+      let count = 0, speed = 40;
+      function roll() {
+        const current = pool[Math.floor(Math.random() * pool.length)];
+        document.getElementById("weapon-category").innerText = current.category;
+        document.getElementById("weapon-name").innerText = current.name;
+        document.getElementById("weapon-caliber").innerText = `탄약: ${current.caliber}`;
 
-      const muzzlePool = partsDB.muzzles[targetWeapon.caliber] || partsDB.muzzles["default"];
-      const magPool = partsDB.magazines[targetWeapon.category] || ["기본 규격 탄창"];
-
-      let rollCount = 0;
-      const totalRolls = 18;
-      let speed = 45;
-
-      function rollStep() {
-        document.getElementById("res-sight").innerText = getRandomPart(partsDB.sights);
-        document.getElementById("res-muzzle").innerText = getRandomPart(muzzlePool);
-        document.getElementById("res-grip").innerText = targetWeapon.category === "권총 (Pistol)" ? "장착 불가" : getRandomPart(partsDB.grips);
-        document.getElementById("res-mag").innerText = getRandomPart(magPool);
-        document.getElementById("res-tac").innerText = getRandomPart(partsDB.tacticals);
-
-        rollCount++;
-        if (rollCount < totalRolls) {
-          if (rollCount > totalRolls - 5) speed += 50;
-          setTimeout(rollStep, speed);
+        if (++count < 20) {
+          if (count > 14) speed += 45;
+          setTimeout(roll, speed);
         } else {
-          boxes.forEach(b => b.classList.remove("rolling"));
-          statusText.innerText = `⚙️ [${targetWeapon.shortName}] 파츠 모딩 완료!`;
-          btnSpin.disabled = false;
-          isPartRolling = false;
+          card.classList.remove("rolling");
+          document.getElementById("status-weapon").innerText = `🎯 [${current.shortName}] 당첨!`;
+          btn.disabled = false;
+          isWeaponRolling = false;
         }
       }
+      roll();
+    }
 
-      rollStep();
+    // TAB 2 (풀 로드아웃 + 파츠 필터)
+    function startFullLoadoutRoulette() {
+      const pool = getFilteredPool(2);
+      if (isLoadoutRolling || !pool.length) return;
+
+      isLoadoutRolling = true;
+      const card = document.getElementById("loadout-card");
+      const btn = document.getElementById("btn-spin-loadout");
+      btn.disabled = true;
+      card.classList.add("rolling");
+
+      // 활성화된 파츠 슬롯 확인
+      const activeParts = Array.from(document.querySelectorAll('input[name="t2-part-filter"]:checked')).map(cb => cb.value);
+      
+      const boxes = {
+        sight: document.getElementById("part-box-sight"),
+        muzzle: document.getElementById("part-box-muzzle"),
+        grip: document.getElementById("part-box-grip"),
+        mag: document.getElementById("part-box-mag"),
+        tac: document.getElementById("part-box-tac")
+      };
+
+      Object.keys(boxes).forEach(key => {
+        if (activeParts.includes(key)) {
+          boxes[key].classList.remove("disabled");
+          boxes[key].classList.add("rolling");
+        } else {
+          boxes[key].classList.add("disabled");
+          boxes[key].classList.remove("rolling");
+          document.getElementById(`res-${key}`).innerText = "필터 제외 (미장착)";
+        }
+      });
+
+      let count = 0, speed = 40;
+      function roll() {
+        const current = pool[Math.floor(Math.random() * pool.length)];
+        document.getElementById("loadout-category").innerText = current.category;
+        document.getElementById("loadout-weapon-name").innerText = current.name;
+        document.getElementById("loadout-caliber").innerText = `탄약: ${current.caliber}`;
+
+        const muzzlePool = partsDB.muzzles[current.caliber] || partsDB.muzzles["default"];
+        const magPool = partsDB.magazines[current.category] || ["기본 규격 탄창"];
+
+        if (activeParts.includes("sight")) document.getElementById("res-sight").innerText = getRandomPart(partsDB.sights);
+        if (activeParts.includes("muzzle")) document.getElementById("res-muzzle").innerText = getRandomPart(muzzlePool);
+        if (activeParts.includes("grip")) document.getElementById("res-grip").innerText = current.category === "권총 (Pistol)" ? "장착 불가" : getRandomPart(partsDB.grips);
+        if (activeParts.includes("mag")) document.getElementById("res-mag").innerText = getRandomPart(magPool);
+        if (activeParts.includes("tac")) document.getElementById("res-tac").innerText = getRandomPart(partsDB.tacticals);
+
+        if (++count < 22) {
+          if (count > 16) speed += 45;
+          setTimeout(roll, speed);
+        } else {
+          card.classList.remove("rolling");
+          Object.values(boxes).forEach(b => b.classList.remove("rolling"));
+          document.getElementById("status-loadout").innerText = `🎯 [${current.shortName}] + 세팅 완료!`;
+          btn.disabled = false;
+          isLoadoutRolling = false;
+        }
+      }
+      roll();
     }
 
     window.onload = init;
